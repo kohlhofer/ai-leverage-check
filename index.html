@@ -276,6 +276,7 @@
     <div class="foot" id="foot-owner">
       <button id="share">Copy share link</button>
       <button id="share-img">Share image</button>
+      <button id="copy-img">Copy image</button>
       <button id="edit">Edit answers</button>
       <button id="reset">Start over</button>
     </div>
@@ -617,9 +618,13 @@ function drawShareCard() {
   x.textAlign = 'left';
   return cv;
 }
+function flashBtn(btn, msg, base) {
+  btn.textContent = msg; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = base; btn.classList.remove('done'); }, 2000);
+}
 document.getElementById('share-img').addEventListener('click', (e) => {
   const btn = e.currentTarget;
-  const flash = (msg) => { btn.textContent = msg; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'Share image'; btn.classList.remove('done'); }, 2000); };
+  const flash = (msg) => flashBtn(btn, msg, 'Share image');
   try {
     const dataURL = drawShareCard().toDataURL('image/png');
     const fname = 'ai-leverage-check-' + SLUG[lastQuad] + '.png';
@@ -634,6 +639,24 @@ document.getElementById('share-img').addEventListener('click', (e) => {
         .catch((err) => { if (!err || err.name !== 'AbortError') fallback(); });
     } else fallback();
   } catch (err) { flash("Couldn't create image"); }
+});
+document.getElementById('copy-img').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  try {
+    const cv = drawShareCard();
+    if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+      // promise-valued entry keeps the write inside the click's user activation (Safari requires this)
+      const item = new ClipboardItem({ 'image/png': new Promise((res) => cv.toBlob(res, 'image/png')) });
+      btn.textContent = 'Copying…';
+      navigator.clipboard.write([item])
+        .then(() => flashBtn(btn, 'Image copied', 'Copy image'))
+        .catch(() => flashBtn(btn, "Couldn't copy", 'Copy image'));
+    } else {
+      const a = document.createElement('a');
+      a.href = cv.toDataURL('image/png'); a.download = 'ai-leverage-check-' + SLUG[lastQuad] + '.png'; a.click();
+      flashBtn(btn, 'Downloaded instead', 'Copy image');
+    }
+  } catch (err) { flashBtn(btn, "Couldn't copy", 'Copy image'); }
 });
 
 // --- load: a share link with answers lands on the result; otherwise start at step 1.
