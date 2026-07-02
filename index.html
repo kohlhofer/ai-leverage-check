@@ -4,6 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The AI Leverage Check — how much are you actually getting from AI?</title>
+<link rel="canonical" href="https://kohlhofer.com/ai-leverage-check/" />
+<meta name="description" content="Everyone thinks they're using AI fully. Most people rate themselves higher than they are. Two minutes, two axes, four quadrants — see where you land." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="The AI Leverage Check" />
+<meta property="og:title" content="The AI Leverage Check — how much are you actually getting from AI?" />
+<meta property="og:description" content="Everyone thinks they're using AI fully. Most people rate themselves higher than they are. Two minutes, two axes, four quadrants — see where you land." />
+<meta property="og:url" content="https://kohlhofer.com/ai-leverage-check/" />
+<meta property="og:image" content="https://kohlhofer.com/ai-leverage-check/og/default.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The AI Leverage Check — a 2x2 of capability versus impact: Dabbler, Sharp operator, Output factory, Force multiplier." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The AI Leverage Check — how much are you actually getting from AI?" />
+<meta name="twitter:description" content="Everyone thinks they're using AI fully. Most people rate themselves higher than they are. Two minutes, two axes, four quadrants — see where you land." />
+<meta name="twitter:image" content="https://kohlhofer.com/ai-leverage-check/og/default.png" />
 <style>
   :root {
     --ink: #0a0a0a;
@@ -133,6 +148,18 @@
 
   .fineprint { color: var(--g2); font-size: 13px; margin-top: 56px; line-height: 1.55; border-top: 1px solid var(--line); padding-top: 22px; }
 
+  /* shared-result (recipient) mode */
+  .shared-banner { border: 2px solid var(--ink); padding: 20px; margin: 0 0 34px; }
+  .shared-banner .sb-k { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 800; color: var(--g2); margin: 0 0 8px; }
+  .shared-banner p { margin: 0 0 16px; font-size: 15px; line-height: 1.45; }
+  .shared-banner button.go { padding: 14px 24px; }
+  .shared-banner[hidden], .foot[hidden], .progress[hidden] { display: none; }
+  .sb-own { font-size: 12px; color: var(--g2); margin: 12px 0 0; }
+  .linklike { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: inherit; color: var(--g1); text-decoration: underline; }
+  .linklike:hover { color: var(--ink); }
+  .you.theirs::after { content: "Them"; }
+  .delta { font-size: 14px; color: var(--ink); margin: 12px 0 0; border-left: 2px solid var(--accent); padding-left: 10px; }
+
   @media (max-width: 520px) {
     body { font-size: 16px; }
     .wrap { padding: 40px 18px 90px; }
@@ -202,7 +229,13 @@
 
   <!-- ============ VIEW 3 · RESULTS ============ -->
   <section class="view view-3" id="view-3" hidden>
-    <div class="progress">
+    <div class="shared-banner" id="shared-banner" hidden>
+      <p class="sb-k">The AI Leverage Check · shared result</p>
+      <p>Someone shared their read with you — they landed in <b id="sb-quad">—</b>. Below are <b>their</b> answers, not yours.</p>
+      <button class="go" id="sb-take">See where you land — 2 minutes →</button>
+      <p class="sb-own">Opening your own link on a new device? <button class="linklike" id="sb-mine">Treat it as mine</button></p>
+    </div>
+    <div class="progress" id="progress-3">
       <div class="pbar-steps"><span class="pstep on"></span><span class="pstep on"></span><span class="pstep on"></span></div>
       <span class="progress-label">Step 3 of 3 · Your read</span>
     </div>
@@ -229,24 +262,29 @@
       </div>
     </div>
     <div class="readout" id="r-readout"></div>
+    <p class="delta" id="r-delta" hidden></p>
     <p class="readout-note">A rough read of two rough axes — a prompt to think with, not a precise score.</p>
 
-    <div class="section"><h3>Your profile</h3><div id="r-profile"></div></div>
+    <div class="section"><h3 id="h-profile">Your profile</h3><div id="r-profile"></div></div>
 
-    <div class="section"><h3>Your next move</h3><p id="r-next">—</p><p id="r-nudge"></p></div>
+    <div class="section" id="sec-next"><h3>Your next move</h3><p id="r-next">—</p><p id="r-nudge"></p></div>
 
     <div class="section"><h3>What this means</h3><p id="r-meaning">—</p></div>
 
     <div class="section trap" id="r-trap" style="display:none;"><h3>The trap you're in</h3><p id="r-trap-text">—</p></div>
 
-    <div class="foot">
+    <div class="foot" id="foot-owner">
       <button id="share">Copy share link</button>
+      <button id="share-img">Share image</button>
       <button id="edit">Edit answers</button>
       <button id="reset">Start over</button>
     </div>
+    <div class="foot" id="foot-shared" hidden>
+      <button id="sb-take-2">See where you land →</button>
+    </div>
   </section>
 
-  <p class="fineprint">This is an opinionated self-check built from a point of view, not a validated measurement calibrated against data. Treat it as a mirror to think with and a prompt for your next move, not a score to defend. The bands and cut-offs are deliberate judgement calls, not science. Your answers stay in the share link; nothing is sent anywhere.</p>
+  <p class="fineprint">This is an opinionated self-check built from a point of view, not a validated measurement calibrated against data. Treat it as a mirror to think with and a prompt for your next move, not a score to defend. The bands and cut-offs are deliberate judgement calls, not science. Your answers never leave your browser: they travel only in the part of the share link after the #, which browsers don't send to servers, and your last result is remembered locally on your device so you can see change over time. One coarse exception: the share link's address names your quadrant — not your answers — so anything that sees the URL learns that much.</p>
 
 </div>
 
@@ -339,15 +377,22 @@ function quadrant(lv, im) {
 }
 const QUAD = {
   target: { name: "Force multiplier", short: "High capability, and it lands.",
-    meaning: "Broad, deep capability — and it lands: your AI work ships, gets used by others, moves numbers you actually check. Rare, and the target. The risk now is complacency: as you add autonomy, keep auditing that it's pointed at real outcomes, not just impressive throughput." },
+    meaning: "Broad, deep capability — and it lands: your AI work ships, gets used by others, moves numbers you actually check. Rare, and the target. The risk now is complacency: as you add autonomy, keep auditing that it's pointed at real outcomes, not just impressive throughput.",
+    meaningThey: "Broad, deep capability — and it lands: their AI work ships, gets used by others, moves numbers they actually check. Rare, and the target." },
   trap: { name: "Output factory", short: "High capability, little lands.",
-    meaning: "You've built real capability — several skills, practised deeply. From the outside it looks like the most advanced quadrant, which is exactly why it's the trap: little of it has actually shipped, been picked up by others, or moved a number you measured. The fix isn't more capability; it's pointing what you already have at a real outcome and proving it landed." },
+    meaning: "You've built real capability — several skills, practised deeply. From the outside it looks like the most advanced quadrant, which is exactly why it's the trap: little of it has actually shipped, been picked up by others, or moved a number you measured. The fix isn't more capability; it's pointing what you already have at a real outcome and proving it landed.",
+    meaningThey: "They've built real capability — several skills, practised deeply. From the outside it looks like the most advanced quadrant, which is exactly why it's the trap: little of it has actually shipped, been picked up by others, or moved a measured number." },
   sharp: { name: "Sharp operator", short: "Lean tools, but it lands.",
-    meaning: "You keep your AI use lean — but it lands: things ship, people use them, results show up. That already beats people running fancier setups that never leave the lab. Your gap isn't impact, it's leverage: the same delivery discipline applied to more connected, persistent, or orchestrated AI would compound." },
+    meaning: "You keep your AI use lean — but it lands: things ship, people use them, results show up. That already beats people running fancier setups that never leave the lab. Your gap isn't impact, it's leverage: the same delivery discipline applied to more connected, persistent, or orchestrated AI would compound.",
+    meaningThey: "They keep their AI use lean — but it lands: things ship, people use them, results show up. That already beats fancier setups that never leave the lab." },
   dabbler: { name: "Dabbler", short: "Early days — little has landed yet.",
-    meaning: "You use AI here and there, and little of it has landed yet. A fine place to start — and the biggest gains are right in front of you. Move on both axes: build real capability on top of the foundation, and start shipping AI work whose results you actually track." },
+    meaning: "You use AI here and there, and little of it has landed yet. A fine place to start — and the biggest gains are right in front of you. Move on both axes: build real capability on top of the foundation, and start shipping AI work whose results you actually track.",
+    meaningThey: "They use AI here and there, and little of it has landed yet — a fine place to start, with the biggest gains right in front of them." },
 };
 const QUAD_CELL = { trap: 'q-tl', target: 'q-tr', dabbler: 'q-bl', sharp: 'q-br' };
+const SLUG = { trap: 'output-factory', target: 'force-multiplier', dabbler: 'dabbler', sharp: 'sharp-operator' };
+let lastQuad = 'dabbler', lastScores = { cap: 0, imp: 0 };
+let sharedView = false; // viewing someone else's shared result, not your own
 
 function nextMove(lev, leverageScore) {
   if (leverageScore === 0) return "You haven't moved past the foundation yet — and that's the honest starting line. " + LEVERAGE[0].deepen;
@@ -365,6 +410,7 @@ function render() {
   const { found, lev, imp, foundationScore, leverageScore, impactScore } = compute();
   const q = quadrant(leverageScore, impactScore);
   const qd = QUAD[q];
+  lastQuad = q; lastScores = { cap: leverageScore, imp: impactScore };
 
   document.getElementById('r-name').textContent = qd.name;
   document.getElementById('r-short').textContent = qd.short;
@@ -386,7 +432,7 @@ function render() {
     '<div class="pgroup">Leverage capabilities</div>' + LEVERAGE.map((c, i) => prow(c.name, lev[i], '', DEPTH)).join('') +
     '<div class="pgroup">Impact evidence</div>' + IMPACT.map((c, i) => prow(c.name, imp[i], '', FREQ)).join('');
 
-  document.getElementById('r-meaning').textContent = qd.meaning;
+  document.getElementById('r-meaning').textContent = sharedView ? qd.meaningThey : qd.meaning;
   document.getElementById('r-next').innerHTML = nextMove(lev, leverageScore);
 
   const notes = [];
@@ -397,12 +443,52 @@ function render() {
   nudge.style.display = notes.length ? '' : 'none';
 
   const trap = document.getElementById('r-trap');
-  if (q === 'trap') {
+  if (q === 'trap' && !sharedView) {
     trap.style.display = '';
     document.getElementById('r-trap-text').textContent = "You're high on capability and low on impact evidence — the quadrant most likely to mistake itself for the top. The people who most confidently believe they've “mastered AI” usually live right here. The honest test: name one thing that's measurably better because of your AI work, that someone other than you relies on — not just faster or more abundant output.";
   } else { trap.style.display = 'none'; }
 
+  document.getElementById('shared-banner').hidden = !sharedView;
+  document.getElementById('progress-3').hidden = sharedView;
+  document.getElementById('foot-owner').hidden = sharedView;
+  document.getElementById('foot-shared').hidden = !sharedView;
+  document.getElementById('sec-next').hidden = sharedView;
+  const you = document.getElementById('you');
+  you.classList.toggle('theirs', sharedView);
+  you.setAttribute('role', 'img');
+  you.setAttribute('aria-label', (sharedView ? 'Their result: ' : 'Your result: ') + qd.name + ' — capability ' + leverageScore + ' of 10, impact ' + impactScore + ' of 8');
+  document.getElementById('sb-quad').textContent = qd.name;
+  document.getElementById('h-profile').textContent = sharedView ? 'Their profile' : 'Your profile';
+  if (sharedView) document.getElementById('r-delta').hidden = true;
+  else rememberResult(q, leverageScore, impactScore);
+
   syncURL();
+}
+
+// --- local memory of your last result; lives in localStorage, never leaves the browser ---
+function rememberResult(q, cap, imp) {
+  const delta = document.getElementById('r-delta');
+  delta.hidden = true;
+  const s = encodeState();
+  const d = new Date(); // local calendar date, not UTC — "same day" should mean the visitor's day
+  const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let mem = null;
+  try { mem = JSON.parse(localStorage.getItem('alc-last') || 'null'); } catch (e) {}
+  let prev = mem && mem.prev;
+  // a different result on a later day becomes the new comparison baseline
+  if (mem && mem.s !== s && mem.day < today) prev = { q: mem.q, cap: +mem.cap || 0, imp: +mem.imp || 0, day: mem.day };
+  if (prev && QUAD[prev.q] && (prev.q !== q || prev.cap !== cap || prev.imp !== imp)) {
+    const when = new Date(prev.day + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const b = document.createElement('b');
+    b.textContent = QUAD[prev.q].name + ' → ' + QUAD[q].name;
+    delta.textContent = '';
+    delta.append('Since ' + when + ': ', b, ' · capability ' + (+prev.cap || 0) + '/10 → ' + cap + '/10 · impact ' + (+prev.imp || 0) + '/8 → ' + imp + '/8.');
+    delta.hidden = false;
+  }
+  // day pins to when this result first appeared, so "Since <date>" stays honest across revisits
+  const day = (mem && mem.s === s) ? mem.day : today;
+  try { localStorage.setItem('alc-last', JSON.stringify({ s: s, q: q, cap: cap, imp: imp, day: day, prev: prev || null })); } catch (e) {}
+  try { sessionStorage.setItem('alc-own', s); } catch (e) {}
 }
 
 function encodeState() {
@@ -412,7 +498,7 @@ function syncURL() { try { history.replaceState(null, '', location.pathname + lo
 function clearHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 function setRadio(key, v) { const el = document.querySelector('input[name="' + key + '"][value="' + v + '"]'); if (el) el.checked = true; }
 function applyStateFromURL() {
-  const m = (location.hash || '').match(/s=([0-2]{0,7})\.([0-2]{0,4})/);
+  const m = (location.hash || '').match(/^#s=([0-2]{7})\.([0-2]{4})$/); // full-length only: this match now backs the yours-vs-theirs framing
   if (!m) return false;
   ALL.forEach((c, i) => setRadio(c.key, m[1][i] !== undefined ? +m[1][i] : 0));
   IMPACT.forEach((c, i) => setRadio(c.key, m[2][i] !== undefined ? +m[2][i] : 0));
@@ -437,23 +523,134 @@ document.getElementById('to-2').addEventListener('click', () => showView(2));
 document.getElementById('back-1').addEventListener('click', () => showView(1));
 document.getElementById('to-3').addEventListener('click', () => showView(3));
 document.getElementById('edit').addEventListener('click', () => showView(1));
-document.getElementById('reset').addEventListener('click', () => {
+function startFresh() {
+  sharedView = false;
   document.querySelectorAll('.seg input').forEach(r => { r.checked = false; });
   updateProgress();
+  clearHash();
   showView(1);
+}
+document.getElementById('reset').addEventListener('click', startFresh);
+document.getElementById('sb-take').addEventListener('click', startFresh);
+document.getElementById('sb-take-2').addEventListener('click', startFresh);
+document.getElementById('sb-mine').addEventListener('click', () => {
+  sharedView = false;
+  render();
+  window.scrollTo({ top: 0 });
 });
+
+// --- sharing: the link goes via a per-quadrant page so unfurls get a real title and image;
+//     the full answer state rides only in the #fragment, which browsers never send to servers.
+//     Base on the canonical URL, not location.href — relative resolution against a
+//     no-trailing-slash address would drop the directory segment. ---
+function shareURL() {
+  const base = document.querySelector('link[rel="canonical"]').href;
+  return new URL('r/' + SLUG[lastQuad] + '.html#' + encodeState(), base).href;
+}
 document.getElementById('share').addEventListener('click', (e) => {
-  syncURL();
-  const url = location.href, btn = e.currentTarget;
+  const url = shareURL(), btn = e.currentTarget;
   const done = () => { btn.textContent = 'Link copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'Copy share link'; btn.classList.remove('done'); }, 2000); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => prompt('Copy your share link:', url));
   else prompt('Copy your share link:', url);
 });
 
-// --- load: a share link with answers lands on the result; otherwise start at step 1 ---
+// --- share image: drawn on a local canvas; nothing leaves the browser ---
+function drawShareCard() {
+  const W = 1200, H = 630, PAD = 64, MS = 380;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const F = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  const mx = W - PAD - MS, my = (H - MS) / 2;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+
+  x.fillStyle = '#8c8c8c'; x.font = '700 19px ' + F;
+  try { x.letterSpacing = '4px'; } catch (e) {}
+  x.fillText('THE AI LEVERAGE CHECK', PAD, 118);
+  try { x.letterSpacing = '0px'; } catch (e) {}
+
+  const name = QUAD[lastQuad].name, colW = mx - PAD - 48;
+  x.fillStyle = '#0a0a0a'; x.font = '800 68px ' + F;
+  const words = name.split(' ');
+  let lines = [name], nameY = 196;
+  if (x.measureText(name).width > colW && words.length > 1) lines = [words[0], words.slice(1).join(' ')];
+  lines.forEach((l, i) => x.fillText(l, PAD, nameY + i * 72));
+  let ty = nameY + lines.length * 72 - 26;
+
+  x.fillStyle = '#5e5e5e'; x.font = '400 25px ' + F;
+  x.fillText(QUAD[lastQuad].short, PAD, ty + 44); ty += 44;
+  x.fillStyle = '#0a0a0a'; x.font = '700 25px ' + F;
+  x.fillText('Capability ' + lastScores.cap + '/10 · Impact ' + lastScores.imp + '/8', PAD, ty + 44);
+
+  x.fillStyle = '#8c8c8c'; x.font = '400 20px ' + F;
+  x.fillText('Where do you land? · kohlhofer.com/ai-leverage-check', PAD, H - PAD + 6);
+
+  // 2x2 matrix
+  const active = QUAD_CELL[lastQuad];
+  const cells = { 'q-tl': [0, 0], 'q-tr': [1, 0], 'q-bl': [0, 1], 'q-br': [1, 1] };
+  x.fillStyle = '#f4f4f4';
+  const [ac, ar] = cells[active];
+  x.fillRect(mx + ac * MS / 2, my + ar * MS / 2, MS / 2, MS / 2);
+  x.strokeStyle = '#cfcfcf'; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(mx, my + MS / 2); x.lineTo(mx + MS, my + MS / 2);
+  x.moveTo(mx + MS / 2, my); x.lineTo(mx + MS / 2, my + MS); x.stroke();
+  x.strokeStyle = '#0a0a0a'; x.lineWidth = 2; x.strokeRect(mx, my, MS, MS);
+  x.font = '700 16px ' + F;
+  const qlabel = (cell, label, tx, txy, align) => {
+    x.fillStyle = cell === active ? '#0a0a0a' : '#8c8c8c';
+    x.textAlign = align; x.fillText(label, tx, txy);
+  };
+  qlabel('q-tl', 'Output factory', mx + 14, my + 28, 'left');
+  qlabel('q-tr', 'Force multiplier', mx + MS - 14, my + 28, 'right');
+  qlabel('q-bl', 'Dabbler', mx + 14, my + MS - 16, 'left');
+  qlabel('q-br', 'Sharp operator', mx + MS - 14, my + MS - 16, 'right');
+  x.textAlign = 'center';
+  x.fillStyle = '#8c8c8c'; x.font = '700 13px ' + F;
+  x.fillText('OUTPUT → OUTCOME', mx + MS / 2, my + MS + 26);
+  x.save(); x.translate(mx - 14, my + MS / 2); x.rotate(-Math.PI / 2);
+  x.fillText('MORE CAPABILITY →', 0, 0); x.restore();
+
+  // the dot, clamped like the app's
+  const dx = mx + (Math.max(6, Math.min(94, lastScores.imp / 8 * 100)) / 100) * MS;
+  const dy = my + MS - (Math.max(6, Math.min(94, lastScores.cap / 10 * 100)) / 100) * MS;
+  x.beginPath(); x.arc(dx, dy, 11, 0, Math.PI * 2); x.fillStyle = '#e5401f'; x.fill();
+  x.lineWidth = 3.5; x.strokeStyle = '#fff'; x.stroke();
+  x.textAlign = 'left';
+  return cv;
+}
+document.getElementById('share-img').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  const flash = (msg) => { btn.textContent = msg; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'Share image'; btn.classList.remove('done'); }, 2000); };
+  try {
+    const dataURL = drawShareCard().toDataURL('image/png');
+    const fname = 'ai-leverage-check-' + SLUG[lastQuad] + '.png';
+    const fallback = () => { const a = document.createElement('a'); a.href = dataURL; a.download = fname; a.click(); flash('Image downloaded'); };
+    // decode synchronously so navigator.share still runs inside the click gesture
+    const bin = atob(dataURL.split(',')[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const file = new File([bytes], fname, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'The AI Leverage Check', text: QUAD[lastQuad].name + ' — see where you land: ' + shareURL() })
+        .catch((err) => { if (!err || err.name !== 'AbortError') fallback(); });
+    } else fallback();
+  } catch (err) { flash("Couldn't create image"); }
+});
+
+// --- load: a share link with answers lands on the result; otherwise start at step 1.
+//     Ownership is inferred, not known: the hash matching the result last saved on this
+//     device (localStorage) or computed this session (sessionStorage) is the only signal
+//     that this is the owner's own link. When both are unavailable we assume "shared" —
+//     the banner's "treat it as mine" link is the escape hatch for the false positive. ---
 updateProgress();
-if (applyStateFromURL()) { updateProgress(); showView(3); }
-else showView(1);
+if (applyStateFromURL()) {
+  updateProgress();
+  let ownS = null, sessS = null;
+  try { const own = JSON.parse(localStorage.getItem('alc-last') || 'null'); ownS = own && own.s; } catch (e) {}
+  try { sessS = sessionStorage.getItem('alc-own'); } catch (e) {}
+  const state = encodeState();
+  sharedView = state !== ownS && state !== sessS;
+  showView(3);
+} else showView(1);
 </script>
 </body>
 </html>
